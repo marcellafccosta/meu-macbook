@@ -8,25 +8,25 @@
 </style>
 </head>
 <body><main>
-<header><div class="eyebrow">Finanças pessoais</div><h1>Meu MacBook</h1><p>Acompanhamento dos pagamentos ao meu pai.</p><div class="purchase"><div class="purchase-icon"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="13" rx="1.5"/><path d="M4 16.5 1.5 20h21L20 16.5M10 20h4"/></svg></div><div><b>MacBook</b><p>Compra financiada pelo meu pai</p></div></div></header>
+<header><div class="eyebrow">Finanças pessoais</div><h1>Meu MacBook</h1><p>Controle compartilhado dos pagamentos do MacBook.</p><div class="purchase"><div class="purchase-icon"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="13" rx="1.5"/><path d="M4 16.5 1.5 20h21L20 16.5M10 20h4"/></svg></div><div><b>MacBook</b><p>Compra financiada pelo meu pai</p></div></div></header>
 <section id="account" class="card"><h2>Minha conta</h2><p id="accountStatus" role="status">Carregando conexão…</p><button id="login" class="wide" style="margin-top:12px" disabled>Entrar com Google</button><button id="logout" class="secondary wide" style="margin-top:12px" hidden>Sair</button></section>
 <div id="storageWarning" class="alert" role="alert" hidden></div>
-<section id="setup" class="card" hidden><h2>Qual é o valor total da dívida?</h2><form id="setupForm"><div class="field"><label for="initial">Valor original (R$)</label><input id="initial" inputmode="decimal" placeholder="Ex.: 7.881,67" value="7.881,67" required></div><button class="wide">Começar controle</button></form></section>
+<section id="waiting" class="card" hidden><h2>Controle compartilhado</h2><p>Aguardando a primeira conexão da responsável pelos pagamentos.</p></section>
 <div id="dashboard" hidden>
 <section class="card balance"><p>Saldo a pagar</p><strong id="remaining">R$ 0,00</strong><div class="track" role="progressbar" aria-label="Dívida paga" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div class="bar" id="bar"></div></div><div class="progress-label"><span id="percent">0% pago</span><span id="status">Em andamento</span></div></section>
 <div class="stats"><div class="card"><span>Dívida original</span><b id="original"></b></div><div class="card"><span>Total pago</span><b id="paid"></b></div></div>
-<section class="card"><h2>Registrar pagamento</h2><form id="paymentForm"><div class="split"><div class="field"><label for="amount">Valor (R$)</label><input id="amount" inputmode="decimal" placeholder="0,00" required></div><div class="field"><label for="date">Data</label><input id="date" type="date" required></div></div><div class="field"><label for="description">Observação (opcional)</label><input id="description" maxlength="160" placeholder="Ex.: PIX de novembro"></div><button id="add" class="wide">+ Adicionar pagamento</button></form></section>
+<section id="paymentCard" class="card" hidden><h2>Registrar pagamento</h2><form id="paymentForm"><div class="split"><div class="field"><label for="amount">Valor (R$)</label><input id="amount" inputmode="decimal" placeholder="0,00" required></div><div class="field"><label for="date">Data</label><input id="date" type="date" required></div></div><div class="field"><label for="description">Observação (opcional)</label><input id="description" maxlength="160" placeholder="Ex.: PIX de novembro"></div><button id="add" class="wide">+ Adicionar pagamento</button></form></section>
 <section class="card"><div class="heading"><h2>Histórico de pagamentos</h2><p class="note" id="count"></p></div><div id="history"></div></section>
-<section class="card"><details id="settings"><summary>Alterar valor original da dívida</summary><form id="editForm"><div class="field"><label for="editAmount">Novo valor original (R$)</label><input id="editAmount" inputmode="decimal" required></div><p class="note">Os pagamentos registrados serão mantidos.</p><button class="secondary wide" style="margin-top:12px">Salvar valor</button></form></details></section>
+<section id="settingsCard" class="card" hidden><details id="settings"><summary>Alterar valor original da dívida</summary><form id="editForm"><div class="field"><label for="editAmount">Novo valor original (R$)</label><input id="editAmount" inputmode="decimal" required></div><p class="note">Os pagamentos registrados serão mantidos.</p><button class="secondary wide" style="margin-top:12px">Salvar valor</button></form></details></section>
 </div>
 <div id="message" class="alert" role="status" aria-live="polite" hidden></div>
-<section id="backup" class="card" hidden><h2>Meus dados</h2><div class="actions"><button id="export" class="secondary">Exportar backup</button><button id="import" class="secondary">Importar backup</button><input id="file" type="file" accept=".json,application/json" hidden></div><p class="note">Os pagamentos são sincronizados na sua conta Google. Guarde um backup por segurança. Importar substitui os dados atuais.</p></section>
-<section id="legacy" class="card" hidden><h2>Dados da versão anterior</h2><p class="note">Encontramos registros locais neste navegador. Exporte-os para depois importar na sua conta. Nada será migrado automaticamente.</p><button id="legacyExport" class="secondary wide" style="margin-top:12px">Exportar backup antigo</button></section><footer>Feito para acompanhar um pagamento de cada vez.</footer>
+<section id="backup" class="card" hidden><h2>Meus dados</h2><div class="actions"><button id="export" class="secondary">Exportar backup</button><button id="import" class="secondary">Importar backup</button><input id="file" type="file" accept=".json,application/json" hidden></div><p class="note">Os pagamentos são compartilhados com as duas contas autorizadas. Guarde um backup por segurança. Importar substitui os dados atuais.</p></section>
+<section id="legacy" class="card" hidden><h2>Dados da versão anterior</h2><p class="note">Encontramos registros locais neste navegador. Exporte-os para depois importar no controle compartilhado, se necessário. A migração automática considera apenas os registros já salvos na nuvem.</p><button id="legacyExport" class="secondary wide" style="margin-top:12px">Exportar backup antigo</button></section><footer>Feito para acompanhar um pagamento de cada vez.</footer>
 </main>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import { getFirestore, doc, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { getFirestore, doc, onSnapshot, runTransaction, getDocFromServer } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 const firebaseConfig = {
   apiKey: "AIzaSyARSPW6kXaQKTFKlC4IZ5eTOSxiDb_Pi1Q",
   authDomain: "meu-macbook.firebaseapp.com",
@@ -41,41 +41,93 @@ const money=c=>currency.format(c/100);
 const localDate=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 function parseMoney(value){let s=value.trim().replace(/^R\$\s*/,'');if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(s)&&!/^\d+\.\d{1,2}$/.test(s))return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(?:\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const [a,b='']=s.split('.');const c=Number(a)*100+Number(b.padEnd(2,'0'));return Number.isSafeInteger(c)&&c>0&&c<=MAX?c:null;}
 function validDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T00:00:00Z');return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s;}
-function validate(data){if(!data||data.version!==1||!Number.isSafeInteger(data.original)||data.original<=0||data.original>MAX||!Array.isArray(data.payments))throw new Error('Backup inválido.');const ids=new Set();let sum=0;for(const p of data.payments){if(!p||typeof p.id!=='string'||!p.id||ids.has(p.id)||!Number.isSafeInteger(p.amount)||p.amount<=0||!validDate(p.date)||typeof p.description!=='string'||p.description.length>160)throw new Error('Pagamento inválido no backup.');ids.add(p.id);sum+=p.amount;if(!Number.isSafeInteger(sum)||sum>data.original)throw new Error('O total pago excede o valor da dívida.');}return data;}
+function validate(data){if(!data||data.version!==1||!Number.isSafeInteger(data.original)||data.original<=0||data.original>MAX||!Array.isArray(data.payments))throw new Error('Backup inválido.');const ids=new Set();let sum=0;for(const p of data.payments){if(!p||typeof p.id!=='string'||!p.id||ids.has(p.id)||!Number.isSafeInteger(p.amount)||p.amount<=0||!validDate(p.date)||typeof p.description!=='string'||p.description.length>160)throw new Error('Pagamento inválido no backup.');ids.add(p.id);sum+=p.amount;if(!Number.isSafeInteger(sum)||sum>data.original)throw new Error('O total pago excede o valor da dívida.');}return {version:1,original:data.original,payments:data.payments.map(({id,amount,date,description})=>({id,amount,date,description}))};}
 function notify(text='',ok=false){$('message').textContent=text;$('message').hidden=!text;$('message').className='alert'+(ok?' ok':'');}
 
-let state=null, ready=false, busy=false, revision=null, ref=null, unsubscribe=null, auth=null, session=0;
+let state=null, ready=false, busy=false, revision=null, ref=null, unsubscribe=null, auth=null, session=0, owner=false, legacyLocal=null;
 function status(text){$('accountStatus').textContent=text;}
-function update(){render();$('setupForm').querySelector('button').disabled=busy;$('editForm').querySelector('button').disabled=busy;$('logout').disabled=busy;}
+function update(){render();$('editForm').querySelector('button').disabled=busy;$('logout').disabled=busy;}
 function failure(e){console.error(e);return e?.message==='CONFLICT'?'Outro dispositivo atualizou os dados. Confira o saldo e tente novamente.':e?.code==='permission-denied'?'Acesso negado. Confira as regras do Firestore.':'Não foi possível concluir a operação. Confira a conexão e a configuração do Firebase.';}
 async function save(next){
- if(!ready||!ref||busy)return false;
+ if(!owner||!ready||!ref||busy)return false;
  const target=ref, expected=revision, currentSession=session;
- try{validate(next);busy=true;update();
+ try{next=validate(next);busy=true;update();
  const rev=await runTransaction(db,async tx=>{const snap=await tx.get(target);const actual=snap.exists()?snap.data().revision:null;if(actual!==expected)throw new Error('CONFLICT');const newRevision=(actual??0)+1;tx.set(target,{...next,revision:newRevision});return newRevision;});
  if(currentSession!==session)return false;
  if(revision===expected||revision===rev){state=next;revision=rev;}return true;
  }catch(e){if(currentSession===session)notify(failure(e));return false;}finally{if(currentSession===session){busy=false;update();}}
 }
 const total=()=>state?state.payments.reduce((s,p)=>s+p.amount,0):0;
-function render(){ $('setup').hidden=!ready||!!state;$('dashboard').hidden=!ready||!state;$('backup').hidden=!ready;$('export').disabled=!state||busy;$('import').disabled=busy;if(!ready)return;if(!state)return;const paid=total(),left=state.original-paid,percentage=100*paid/state.original;$('original').textContent=money(state.original);$('paid').textContent=money(paid);$('remaining').textContent=money(left);$('bar').style.width=percentage+'%';$('track').setAttribute('aria-valuenow',String(percentage));$('percent').textContent=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(percentage)+'% pago';$('status').textContent=left===0?'Quitada!':'Em andamento';$('add').disabled=busy||left===0;$('amount').disabled=left===0;$('date').disabled=left===0;$('description').disabled=left===0;$('editAmount').value=(state.original/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});$('count').textContent=state.payments.length+' registro(s)';const list=$('history');list.replaceChildren();if(!state.payments.length){const p=document.createElement('p');p.className='empty';p.textContent='Nenhum pagamento registrado ainda.';list.append(p);return;}const ordered=[...state.payments].reverse().sort((a,b)=>b.date.localeCompare(a.date));for(const p of ordered){const entry=document.createElement('div');entry.className='entry';const l=document.createElement('div');l.className='left';const title=document.createElement('div');title.textContent=p.description||'Pagamento';const date=document.createElement('small');date.textContent=p.date.split('-').reverse().join('/');l.append(title,date);const r=document.createElement('div');r.className='right';const amount=document.createElement('b');amount.textContent=money(p.amount);const del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.setAttribute('aria-label','Excluir pagamento de '+money(p.amount)+' em '+date.textContent);del.disabled=busy;del.onclick=async()=>{if(!busy&&confirm('Excluir este pagamento? O valor voltará ao saldo devedor.')){if(await save({...state,payments:state.payments.filter(x=>x.id!==p.id)}))notify('Pagamento excluído.',true);}};r.append(amount,del);entry.append(l,r);list.append(entry);}}
+function render(){ $('waiting').hidden=!ready||!!state||owner;$('dashboard').hidden=!ready||!state;$('paymentCard').hidden=!owner;$('settingsCard').hidden=!owner;$('backup').hidden=!ready||!owner;$('legacy').hidden=!ready||!owner||!legacyLocal;$('export').disabled=!state||busy;$('import').disabled=busy;if(!ready)return;if(!state)return;const paid=total(),left=state.original-paid,percentage=100*paid/state.original;$('original').textContent=money(state.original);$('paid').textContent=money(paid);$('remaining').textContent=money(left);$('bar').style.width=percentage+'%';$('track').setAttribute('aria-valuenow',String(percentage));$('percent').textContent=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(percentage)+'% pago';$('status').textContent=left===0?'Quitada!':'Em andamento';$('add').disabled=busy||left===0;$('amount').disabled=left===0;$('date').disabled=left===0;$('description').disabled=left===0;$('editAmount').value=(state.original/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});$('count').textContent=state.payments.length+' registro(s)';const list=$('history');list.replaceChildren();if(!state.payments.length){const p=document.createElement('p');p.className='empty';p.textContent='Nenhum pagamento registrado ainda.';list.append(p);return;}const ordered=[...state.payments].reverse().sort((a,b)=>b.date.localeCompare(a.date));for(const p of ordered){const entry=document.createElement('div');entry.className='entry';const l=document.createElement('div');l.className='left';const title=document.createElement('div');title.textContent=p.description||'Pagamento';const date=document.createElement('small');date.textContent=p.date.split('-').reverse().join('/');l.append(title,date);const r=document.createElement('div');r.className='right';const amount=document.createElement('b');amount.textContent=money(p.amount);const del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.setAttribute('aria-label','Excluir pagamento de '+money(p.amount)+' em '+date.textContent);del.disabled=busy;del.onclick=async()=>{if(!busy&&confirm('Excluir este pagamento? O valor voltará ao saldo devedor.')){if(await save({...state,payments:state.payments.filter(x=>x.id!==p.id)}))notify('Pagamento excluído.',true);}};r.append(amount);if(owner)r.append(del);entry.append(l,r);list.append(entry);}}
 
 $('date').value=localDate();
-$('setupForm').onsubmit=async e=>{e.preventDefault();if(busy)return;const amount=parseMoney($('initial').value);if(!amount)return notify('Informe um valor válido.');if(await save({version:1,original:amount,payments:[]}))notify('Controle iniciado!',true);};
-$('paymentForm').onsubmit=async e=>{e.preventDefault();if(!state||busy)return;const amount=parseMoney($('amount').value),date=$('date').value;if(!amount)return notify('Informe um valor válido.');if(!validDate(date)||date>localDate())return notify('Informe uma data válida que não esteja no futuro.');if(amount>state.original-total())return notify('O pagamento não pode ser maior que o saldo restante.');const id=crypto.randomUUID();if(await save({...state,payments:[...state.payments,{id,amount,date,description:$('description').value.trim()}]})){$('paymentForm').reset();$('date').value=localDate();notify(state.original===total()?'Parabéns! Dívida quitada.':'Pagamento registrado na nuvem!',true);}};
-$('editForm').onsubmit=async e=>{e.preventDefault();if(!state||busy)return;const amount=parseMoney($('editAmount').value);if(!amount||amount<total())return notify('O valor precisa ser positivo e não pode ser menor que o total pago.');if(await save({...state,original:amount})){$('settings').open=false;notify('Valor original atualizado.',true);}};
+$('paymentForm').onsubmit=async e=>{e.preventDefault();if(!owner||!state||busy)return;const amount=parseMoney($('amount').value),date=$('date').value;if(!amount)return notify('Informe um valor válido.');if(!validDate(date)||date>localDate())return notify('Informe uma data válida que não esteja no futuro.');if(amount>state.original-total())return notify('O pagamento não pode ser maior que o saldo restante.');const id=crypto.randomUUID();if(await save({...state,payments:[...state.payments,{id,amount,date,description:$('description').value.trim()}]})){$('paymentForm').reset();$('date').value=localDate();notify(state.original===total()?'Parabéns! Dívida quitada.':'Pagamento registrado na nuvem!',true);}};
+$('editForm').onsubmit=async e=>{e.preventDefault();if(!owner||!state||busy)return;const amount=parseMoney($('editAmount').value);if(!amount||amount<total())return notify('O valor precisa ser positivo e não pode ser menor que o total pago.');if(await save({...state,original:amount})){$('settings').open=false;notify('Valor original atualizado.',true);}};
 function download(data){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='backup-macbook-'+localDate()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-$('export').onclick=()=>{if(state)download(state);};
-$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{const file=$('file').files[0];if(!file||busy||!ready)return;try{if(file.size>900000)throw new Error('Arquivo muito grande.');const data=validate(JSON.parse(await file.text()));if(state&&!confirm('Importar este backup substituirá todos os dados atuais na nuvem. Continuar?'))return;if(await save(data))notify('Backup importado com sucesso.',true);}catch(e){notify('Não foi possível importar o backup. Confira o arquivo JSON.');}finally{$('file').value='';}};
-try{const raw=localStorage.getItem(KEY);if(raw){const legacy=validate(JSON.parse(raw));$('legacy').hidden=false;$('legacyExport').onclick=()=>download(legacy);}}catch(e){console.warn('Dados locais indisponíveis',e);}
+$('export').onclick=()=>{if(owner&&ready&&state)download(state);};
+$('import').onclick=()=>{if(owner&&ready)$('file').click();};$('file').onchange=async()=>{const file=$('file').files[0];if(!owner||!file||busy||!ready)return;const currentSession=session;try{if(file.size>900000)throw new Error('Arquivo muito grande.');const data=validate(JSON.parse(await file.text()));if(currentSession!==session||!owner||!ready)return;if(state&&!confirm('Importar este backup substituirá todos os dados atuais na nuvem. Continuar?'))return;if(await save(data))notify('Backup importado com sucesso.',true);}catch(e){notify('Não foi possível importar o backup. Confira o arquivo JSON.');}finally{$('file').value='';}};
+try{const raw=localStorage.getItem(KEY);if(raw){legacyLocal=validate(JSON.parse(raw));$('legacyExport').onclick=()=>{if(owner&&ready&&legacyLocal)download(legacyLocal);};}}catch(e){console.warn('Dados locais indisponíveis',e);}
 let db;
 async function start(){
  try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
  $('login').onclick=async()=>{ $('login').disabled=true;notify('');try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){console.error(e);notify(e?.code==='auth/unauthorized-domain'?'Autorize o domínio do GitHub Pages no Firebase Authentication.':'Não foi possível entrar. Tente pelo navegador Safari ou Chrome e permita janelas pop-up.');}finally{$('login').disabled=false;}};
  $('logout').onclick=async()=>{try{await signOut(auth);}catch(e){notify(failure(e));}};
- onAuthStateChanged(auth,user=>{session++;const currentSession=session;if(unsubscribe)unsubscribe();unsubscribe=null;state=null;ready=false;busy=false;revision=null;ref=null;notify('');update();$('login').hidden=!!user;$('login').disabled=false;$('logout').hidden=!user;if(!user){status('Entre com a mesma conta Google em todos os dispositivos.');return;}
- status('Conectando: '+(user.email||'conta Google'));ref=doc(db,'users',user.uid);
- unsubscribe=onSnapshot(ref,{includeMetadataChanges:true},snap=>{if(session!==currentSession)return;try{if(snap.metadata.fromCache&&!ready){status('Aguardando conexão com a nuvem…');return;}if(snap.exists()){const {revision:r,...data}=snap.data();if(!Number.isSafeInteger(r)||r<1)throw new Error('Revisão inválida.');state=validate(data);revision=r;}else{state=null;revision=null;}ready=true;status((user.email||'Conta Google')+(snap.metadata.fromCache?' · Sem conexão':' · Sincronizado'));update();}catch(e){ready=false;update();notify('Dados na nuvem inválidos. Não foram alterados.');}},e=>{if(session!==currentSession)return;ready=false;update();status('Não foi possível carregar os dados.');notify(failure(e));});
+ onAuthStateChanged(auth,async user=>{
+ session++;const currentSession=session;if(unsubscribe)unsubscribe();unsubscribe=null;
+ state=null;ready=false;busy=false;revision=null;ref=null;owner=false;notify('');update();
+ $('login').hidden=!!user;$('login').disabled=false;$('logout').hidden=!user;
+ if(!user){status('Entre com uma das contas Google autorizadas.');return;}
+ status('Verificando acesso…');
+ const sharedRef=doc(db,'debts','macbook');
+ const oldRef=doc(db,'users',user.uid);
+ try{
+   // A leitura do documento antigo é permitida exclusivamente à responsável.
+   // Os e-mails autorizados ficam nas regras do Firestore, não neste HTML.
+   let canEdit=false;
+   try{await getDocFromServer(oldRef);canEdit=true;}
+   catch(e){if(e?.code!=='permission-denied')throw e;}
+   if(session!==currentSession)return;
+   // Confirma autorização antes de mostrar dados, inclusive para leitores.
+   await getDocFromServer(sharedRef);
+   if(session!==currentSession)return;
+   owner=canEdit;ref=sharedRef;
+   if(owner){
+     // Migração única e atômica. Não substitui o registro compartilhado existente.
+     const migrated=await runTransaction(db,async tx=>{
+       const shared=await tx.get(sharedRef);
+       if(shared.exists())return false;
+       const old=await tx.get(oldRef);
+       let data={version:1,original:INITIAL,payments:[]};
+       if(old.exists()){
+         const {version,original,payments}=old.data();
+         data=validate({version,original,payments});
+       }
+       tx.set(sharedRef,{...data,revision:1});
+       return old.exists();
+     });
+     if(session!==currentSession)return;
+     if(migrated)notify('Histórico anterior migrado para o controle compartilhado.',true);
+   }
+   unsubscribe=onSnapshot(sharedRef,{includeMetadataChanges:true},snap=>{
+     if(session!==currentSession)return;
+     try{
+       if(snap.metadata.fromCache&&!ready){status('Aguardando conexão com a nuvem…');return;}
+       if(snap.exists()){
+         const {revision:r,...data}=snap.data();
+         if(!Number.isSafeInteger(r)||r<1)throw new Error('Revisão inválida.');
+         state=validate(data);revision=r;
+       }else{state=null;revision=null;}
+       ready=true;
+       status((user.email||'Conta Google')+' · '+(owner?'Pode editar':'Somente visualização')+(snap.metadata.fromCache?' · Sem conexão':' · Sincronizado'));
+       update();
+     }catch(e){ready=false;update();notify('Dados na nuvem inválidos. Não foram alterados.');}
+   },e=>{if(session!==currentSession)return;ready=false;state=null;update();status('Não foi possível carregar os dados.');notify(failure(e));});
+ }catch(e){
+   if(session!==currentSession)return;
+   owner=false;ready=false;state=null;ref=null;update();
+   if(e?.code==='permission-denied'){status('Esta conta não está autorizada.');notify('Saia e entre com uma das contas autorizadas. Se for uma delas, confira as regras publicadas no Firebase.');}
+   else{status('Não foi possível conectar ao controle compartilhado.');notify(failure(e));}
+ }
  },e=>{status('Não foi possível iniciar a autenticação.');notify(failure(e));});
  }catch(e){status('Erro na configuração do Firebase.');notify(failure(e));}
 }
